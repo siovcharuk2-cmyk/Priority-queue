@@ -3,7 +3,7 @@
 
 int main()
 {
-	Priority_queue q;
+	Priority_queue<int> q;
 
 	while (true)
 	{
@@ -39,7 +39,10 @@ int main()
 			break;
 
 		case 3:
-			std::cout << q.top() << '\n';
+			if (q.empty())
+				std::cout << "Queue is empty!\n";
+			else 
+				std::cout << q.top() << '\n';
 			break;
 
 		case 4:

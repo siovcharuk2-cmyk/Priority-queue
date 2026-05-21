@@ -1,16 +1,16 @@
 #pragma once
 #include <iostream>
 
-struct item
-{
-	int value;
-	int priority;
-};
-
-template <size_t capacity = 10>
+template <class T, size_t capacity = 10>
 class Priority_queue
 {
 private:
+	struct item
+	{
+		T value;
+		int priority;
+	};
+
 	item data[capacity];
 	int count = 0;
 
@@ -27,7 +27,7 @@ private:
 
 public:
 	// methods
-	void push(int value, int priority)
+	void push(const T& value, int priority)
 	{
 		if (full())
 		{
@@ -59,12 +59,12 @@ public:
 		count--;
 	}
 
-	int top() const
+	T& top()
 	{
 		if (empty())
 		{
 			std::cout << "Queue is empty!\n";
-			return 0;
+			exit(1);
 		}
 
 		int index = getIndex();
